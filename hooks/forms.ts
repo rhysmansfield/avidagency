@@ -34,6 +34,7 @@ export const useContactForm = (): UseCustomFormResult<
       email: '',
       services: [],
       message: '',
+      subject: '',
     },
   });
 

@@ -1,4 +1,5 @@
 import { Button } from '@/components/button/button';
+import { HoneypotField } from '@/components/form/honeypot-field/honeypot-field';
 import { InputField } from '@/components/form/input-field/input-field';
 import { MultiSelectField } from '@/components/form/multiselect-field/multiselect-field';
 import { TextareaField } from '@/components/form/textarea-field/textarea-field';
@@ -94,6 +95,8 @@ export const ContactFormFields = ({
           }}
           error={fieldErrors.message}
         />
+
+        <HoneypotField control={control} label="Subject" name="subject" />
 
         <div>
           <Button

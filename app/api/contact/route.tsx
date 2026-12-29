@@ -15,7 +15,17 @@ export const POST = async (
   request: NextRequest,
 ): ApiResponse<ContactResponse> => {
   const { data }: ApiRequest<ContactRequest> = await request.json();
-  const { recaptcha, email, name } = data;
+  const { recaptcha, email, name, subject } = data;
+
+  // Report success so bots can't tell they've been caught.
+  if (subject) {
+    console.warn({
+      source: 'api/contact',
+      message: 'Honeypot triggered, submission discarded',
+    });
+
+    return NextResponse.json({ message: 'success' }, { status: 200 });
+  }
 
   const recaptchaError = await validateRecaptcha<ContactResponse>(
     'api/Contact',

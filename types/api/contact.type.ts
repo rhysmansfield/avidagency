@@ -3,6 +3,8 @@ export type ContactRequest = {
   email: string;
   services: string[];
   message: string;
+  /** Honeypot: always empty for genuine submissions. */
+  subject: string;
 };
 
 export type ContactResponse = {
